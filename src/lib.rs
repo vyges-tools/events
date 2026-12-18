@@ -26,6 +26,9 @@
 //! - `VYGES_STAGE_TIMES=1`: one line per engine stage with wall time, CPU time, RSS and peak
 //!   RSS. See [`stage`](mod@stage).
 //! - `VYGES_DEBUG_DIR=<dir>`: large traces and dumps go to `<dir>/<tool>/` ([`debug_dir`]).
+//!
+//! Results at the end of a stage (wire length, overflow, cells moved) go out as `VYGES-METRIC` lines,
+//! always on: see [`metric`](mod@metric).
 
 use serde::{Deserialize, Serialize};
 use std::io::IsTerminal;
@@ -34,9 +37,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 pub mod debug;
 pub mod logger;
+pub mod metric;
 pub mod stage;
 
 pub use debug::{debug_dir, DebugGroup};
+pub use metric::metric;
 pub use stage::stage;
 
 /// The schema version this crate implements.
